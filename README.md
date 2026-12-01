@@ -1,23 +1,34 @@
 # Hi, I'm Tarun 👋
 
 **B.Tech CSE '26 · Delhi NCR · Open to relocate**  
-Aspiring Cloud / DevOps / Systems Engineer. I work with Linux, Docker, CI/CD and AWS, and I'm building my skills in public.
+Aspiring **Junior DevOps, Cloud Support, and Systems Engineer**. Building Linux, networking, Docker, CI/CD, and infrastructure automation projects in public with reproducible labs and automated checks.
 
 [Portfolio](https://tarunpandore.runs-on.dev) · [LinkedIn](https://linkedin.com/in/tarunpandore) · [Email](mailto:tarunpandore8@gmail.com)
 
-## Featured work
-- **[backend-ledger](https://github.com/tarunpandore/backend-ledger)**: Double-entry transaction API (Node.js, MongoDB). Immutable ledger, ACID transfers, idempotency keys. *Containerization and CI/CD pipeline in progress.*
-- **[gmail-to-sheets](https://github.com/tarunpandore/gmail-to-sheets)**: Python automation that moves unread Gmail data into Google Sheets on a local schedule.
-- **[Therapique](https://github.com/tarunpandore/Therapique)**: Team project, a mental-health booking platform. My part: WebRTC mic/camera controls & video-call UI, appointment page fixes, and production-build debugging.
+---
 
-## What I'm building next
-- Docker + GitHub Actions pipeline for backend-ledger
-- Terraform (Docker provider, then AWS/LocalStack)
-- Ansible-based Linux hardening
-- Prometheus + Grafana monitoring
-- Kubernetes (k3s) with autoscaling
+## Featured Systems & Infrastructure Work
 
-## Skills
-- **Cloud & DevOps:** AWS (EC2, S3, IAM, CloudWatch), Docker, Git, GitHub Actions
-- **OS & Scripting:** Linux (Ubuntu), Bash, Python
-- **Backend:** Node.js, Express, MongoDB, MySQL, REST APIs
+- **[backend-ledger](https://github.com/tarunpandore/backend-ledger)** — Double-entry transaction API (Node.js, Express, MongoDB). Verified **12/12** integration tests (ACID rollback, idempotency keys, `/health` probe) against `MongoMemoryReplSet`, packaged in a **65.9 MB** non-root Alpine Docker image with a `mongo:7` replica set Compose stack and GitHub Actions CI + Trivy scan pushing to GHCR.
+- **[c-http-server](https://github.com/tarunpandore/c-http-server)** — Concurrent HTTP/1.1 server written from scratch in C (`pthreads`, POSIX/Winsock sockets, `realpath()` path-traversal protection, `SIGTERM` shutdown), packaged in a **12.2 MB** multi-stage Alpine Docker image and verified with automated `curl` smoke tests in CI.
+- **[linux-server-admin-lab](https://github.com/tarunpandore/linux-server-admin-lab)** — Ubuntu administration lab (`deploy` least-privilege user, key-only SSH, `ufw`, `systemd` auto-restart, `logrotate`, `cron` backups) with **3 documented failure diagnostics** and automated `ubuntu:24.04` + ShellCheck verification.
+- **[bash-automation-toolkit](https://github.com/tarunpandore/bash-automation-toolkit)** — Idempotent Bash scripts for host bootstrapping, HTTP health checks, `--dry-run` log retention, and S3/LocalStack backups, validated with ShellCheck and integration tests in CI.
+- **[localstack-static-site-infra](https://github.com/tarunpandore/localstack-static-site-infra)** — Static site S3 deployment pipeline (`s3 sync`, `Cache-Control` rules, bucket policy, DNS/TLS diagnostics) emulated locally on **LocalStack** at zero cloud spend.
+- **[gmail-to-sheets](https://github.com/tarunpandore/gmail-to-sheets)** — Containerized Python automation logging unread Gmail messages to Google Sheets via OAuth 2.0 (`cron`/`systemd` ready), verified with `pytest` and `ruff` in CI.
+
+---
+
+## Building Next (Zero-Cost LocalStack & Docker Roadmap)
+
+- **Observability & Reverse Proxy:** Nginx (TLS, rate limiting) + Prometheus, Grafana & Alertmanager around `backend-ledger`
+- **IaC & LocalStack:** Terraform modules (`network`, `compute`, `storage`) + Python `boto3` hygiene & DB backup/restore pipelines
+- **Orchestration & Ops:** Kubernetes (`kind`/`minikube`) deployments with rolling updates/HPA, plus incident runbooks & blameless post-mortems
+
+---
+
+## Proven Skills
+
+- **Systems & Networking:** Linux (Ubuntu), `systemd`, `ufw`, `logrotate`, SSH hardening, TCP/IP, HTTP/1.1, DNS/TLS diagnostics (`dig`, `curl`, `openssl`), C (POSIX sockets, `pthreads`)
+- **Containers & CI/CD:** Docker, Docker Compose, Git, GitHub Actions, Trivy, GHCR
+- **Scripting & Backend:** Bash (ShellCheck), Python (`pytest`, `ruff`), Node.js, Express, MongoDB (Replica Set)
+- **Cloud & Emulation:** LocalStack (S3), AWS fundamentals (EC2, IAM, S3)
