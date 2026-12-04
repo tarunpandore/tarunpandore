@@ -9,6 +9,7 @@ Aspiring **Junior DevOps, Cloud Support, and Systems Engineer**. Building Linux,
 
 ## Featured Systems & Infrastructure Work
 
+- **[shortlink-k8s](https://github.com/tarunpandore/shortlink-k8s)** ([Live Demo](https://shortlink-k8s.onrender.com)) — Python (`FastAPI`) + `Redis` URL shortener deployed on a 3-node `kind` Kubernetes cluster (`Deployment`, `ClusterIP`, `Ingress`, `ConfigMap`, `Secret`, `1Gi` `PVC`, `HPA`, `/ready` & `/health` probes), with verified `ImagePullBackOff` diagnosis, `kubectl rollout undo` rollback, `kubeconform` + Trivy CI, and Render deployment.
 - **[backend-ledger](https://github.com/tarunpandore/backend-ledger)** — Double-entry transaction API (Node.js, Express, MongoDB). Verified **12/12** integration tests (ACID rollback, idempotency keys, `/health` probe) against `MongoMemoryReplSet`, packaged in a **65.9 MB** non-root Alpine Docker image with a `mongo:7` replica set Compose stack and GitHub Actions CI + Trivy scan pushing to GHCR.
 - **[ledger-observability](https://github.com/tarunpandore/ledger-observability)** — Reverse-proxy and monitoring stack around `backend-ledger` using Nginx (TLS, rate limiting: 13×200 / 12×429), Prometheus, Blackbox Exporter, Alertmanager (detecting simulated 502 outages in ~14s), Grafana dashboards, and blameless post-mortems.
 - **[ledger-infra-terraform](https://github.com/tarunpandore/ledger-infra-terraform)** — Modular two-tier AWS VPC, ALB-to-app security groups, least-privilege IAM instance profile, private EC2 host, and S3 artifacts bucket (**17 resources** applied in **21.74s** / destroyed in **17.53s** on LocalStack), with verified out-of-band drift detection and GitHub Actions LocalStack CI.
@@ -22,7 +23,6 @@ Aspiring **Junior DevOps, Cloud Support, and Systems Engineer**. Building Linux,
 
 ## Building Next (Zero-Cost LocalStack & Docker Roadmap)
 
-- **Orchestration:** Kubernetes (`kind`/`minikube`) deployments for `backend-ledger` with probes, ConfigMaps/Secrets, HPA, and rolling update/rollback
 - **Automation & Ops:** Python `boto3` AWS hygiene tools (`pytest` CI), automated DB backup/restore verification, and incident runbooks/post-mortems
 
 ---
@@ -30,7 +30,7 @@ Aspiring **Junior DevOps, Cloud Support, and Systems Engineer**. Building Linux,
 ## Proven Skills
 
 - **Systems & Networking:** Linux (Ubuntu), `systemd`, `ufw`, `logrotate`, SSH hardening, TCP/IP, HTTP/1.1, Nginx (TLS, rate limiting), DNS/TLS diagnostics (`dig`, `curl`, `openssl`), C (POSIX sockets, `pthreads`)
-- **Containers, IaC & CI/CD:** Docker, Docker Compose, Terraform (modules, drift detection), Git, GitHub Actions, Trivy, GHCR
+- **Containers, Orchestration & IaC:** Docker, Docker Compose, Kubernetes (`kind`, `Deployment`, `Ingress`, `HPA`, `PVC`, `kubectl`), Terraform (modules, drift detection), Git, GitHub Actions, Trivy, GHCR
 - **Observability:** Prometheus, Blackbox Exporter, Grafana, Alertmanager, blameless post-mortems
-- **Scripting & Backend:** Bash (ShellCheck), Python (`pytest`, `ruff`), Node.js, Express, MongoDB (Replica Set)
+- **Scripting & Backend:** Bash (ShellCheck), Python (`FastAPI`, `pytest`, `ruff`), Node.js, Express, Redis, MongoDB (Replica Set)
 - **Cloud & Emulation:** LocalStack (EC2, IAM, S3, STS), AWS fundamentals (EC2, VPC, IAM, S3)
