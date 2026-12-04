@@ -1,0 +1,56 @@
+name: Generate Profile Art (Samurai + Snake)
+
+on:
+  schedule:
+    - cron: "0 */3 * * *"   # every 3 hours -> the samurai scene follows the time of day (IST)
+  workflow_dispatch:         # run it manually from the Actions tab
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/generate_samurai.py"
+      - ".github/workflows/profile-art.yml"
+
+# Only one run at a time, newest wins (both jobs publish to the same branch).
+concurrency:
+  group: profile-art
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Pure-stdlib generator: draws the whole scene in code. Petal count follows
+      # your last 30 days of contributions (falls back to a default if the lookup fails).
+      - name: Generate samurai banner (sunset / dawn / day / night / auto)
+        env:
+          GH_USER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/generate_samurai.py --all dist --tz 5.5
+
+      - name: Generate snake animation
+        uses: Platane/snk@v3
+        id: snake-gif
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      - name: Push art to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -5,6 +5,12 @@ Aspiring **Junior DevOps, Cloud Support, and Systems Engineer**. Building Linux,
 
 [Portfolio](https://tarunpandore.runs-on.dev) · [LinkedIn](https://linkedin.com/in/tarunpandore) · [Email](mailto:tarunpandore8@gmail.com)
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/tarunpandore/tarunpandore/output/samurai-banner.svg" alt="Animated pixel-art samurai resting on a hill beside a cherry tree while blossom petals drift on the wind" width="100%" />
+</p>
+
+<p align="center"><sub><i>"Ship quietly. Automate everything. Let the logs speak."</i></sub></p>
+
 ---
 
 ## Featured Systems & Infrastructure Work
@@ -34,3 +40,14 @@ Aspiring **Junior DevOps, Cloud Support, and Systems Engineer**. Building Linux,
 - **Observability:** Prometheus, Blackbox Exporter, Grafana, Alertmanager, blameless post-mortems
 - **Scripting & Backend:** Bash (ShellCheck), Python (`FastAPI`, `pytest`, `ruff`), Node.js, Express, Redis, MongoDB (Replica Set)
 - **Cloud & Emulation:** LocalStack (EC2, IAM, S3, STS), AWS fundamentals (EC2, VPC, IAM, S3)
+
+---
+
+## Contribution Snake
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tarunpandore/tarunpandore/output/github-contribution-grid-snake-dark.svg" />
+    <img alt="Contribution graph snake animation" src="https://raw.githubusercontent.com/tarunpandore/tarunpandore/output/github-contribution-grid-snake.svg" width="100%" />
+  </picture>
+</p>
