@@ -323,6 +323,9 @@ def paint_tree(trunk, canopy_a, canopy_b, rng):
     stroke(trunk, spine, 7.0, 3.0, D)
     stroke(trunk, spine, 4.2, 1.6, lambda x, y: M if noise(x, y) < .7 else Lt, off=(1.6, -.6))
     stroke(trunk, [(9, 70), (7, 62), (9, 55)], 1.2, .8, D, off=(-2, 0))
+    for rp in ([(12, 69), (7, 71), (2, 72.5)], [(19, 70), (25, 71.5), (31, 73)], [(15, 70), (16, 73), (18, 75)]):
+        stroke(trunk, rp, 2.2, .7, D)                       # roots gripping the soil
+        stroke(trunk, rp, 1.1, .4, M, off=(.4, -.5))
     branches = [
         ([(11, 34), (18, 29), (28, 28), (40, 31), (52, 33), (60, 35)], 2.8, .6),
         ([(9, 42), (16, 38), (27, 38), (38, 41), (49, 44)], 2.3, .6),
@@ -407,7 +410,7 @@ def paint_samurai(ax, B, rng):
                P(1, -17.2), P(5, -16.2), P(8, -13.2), P(9.6, -9), P(11, -4), P(13, 1.5)]
 
     def cloak(x, y, lo):
-        if (y >= B - 9) != lo:
+        if lo is not None and (y >= B - 9) != lo:
             return None
         if x < ax - 6:
             c = C0
@@ -421,7 +424,7 @@ def paint_samurai(ax, B, rng):
             c = C1
         return c
 
-    base.poly(outline, lambda x, y: cloak(x, y, True))
+    base.poly(outline, lambda x, y: cloak(x, y, None))   # full static torso under the breathing upper body
     up.poly(outline, lambda x, y: cloak(x, y, False))
     # hakama knee (right) with sheen
     base.poly([P(3, 1.5), P(3, -5), P(6, -9), P(10, -10), P(13, -6.5), P(13.8, 1.5)],
@@ -728,8 +731,8 @@ def build(mode, petals=28, seed=7):
     parts.append(cloud_svg(hi_clouds, .95))
     parts.append(emit(back, grade))
     parts.append(cloud_svg(lo_clouds, .5))
+    parts.append(emit(trunk, grade))          # behind the soil: its base is buried, not pasted on top
     parts.append(emit(ground, grade))
-    parts.append(emit(trunk, grade))
     parts.append(frames(flag, 2.4, 0, grade))
     parts.append(emit(canopy_a if False else Layer(), grade))
     parts.append(frames([canopy_a, canopy_b], 3.2, 0, grade))
